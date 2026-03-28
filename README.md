@@ -1,30 +1,28 @@
-# 🧠 RAG-Based Knowledge Chatbot
+# 📄 RAG PDF Chatbot
 
-An intelligent **Retrieval-Augmented Generation (RAG)** chatbot that allows users to interact with their documents (PDFs) through natural language queries. This project combines **LLMs, vector search, and semantic retrieval** to deliver accurate, context-aware answers grounded in user-provided data.
+A **Retrieval-Augmented Generation (RAG)** based chatbot that allows users to upload PDFs and ask questions based on their content.
 
 ---
 
 ## 🚀 Features
 
-* 📄 Upload and process PDF documents
-* ✂️ Smart text chunking for efficient retrieval
-* 🔢 Generate embeddings using OpenAI
-* 🧠 Store and search vectors using chromaDB
-* 🔍 Retrieve relevant document context based on user queries
-* 🤖 Generate accurate answers using LLMs
-* 💬 Interactive chat interface using Streamlit
-* 📌 Context-aware responses (reduces hallucination)
+* 📂 Upload any PDF
+* 🔍 Semantic search using embeddings
+* 🧠 Context-aware answers using LLM
+* 💬 Chat interface with Streamlit
+* 📚 Source-based answers (no hallucination)
+* ⚡ Dynamic vector database per document
 
 ---
 
-## 🏗️ How It Works
+## 🧠 How It Works
 
-1. PDFs are loaded and split into smaller chunks
-2. Each chunk is converted into vector embeddings
-3. Embeddings are stored in a vector database (chromaDB)
-4. User query is converted into an embedding
-5. Relevant chunks are retrieved via similarity search
-6. LLM generates a response using retrieved context
+1. Upload PDF
+2. Extract & chunk text
+3. Convert chunks → embeddings
+4. Store in ChromaDB
+5. Retrieve relevant chunks
+6. Generate answer using LLM
 
 ---
 
@@ -32,7 +30,7 @@ An intelligent **Retrieval-Augmented Generation (RAG)** chatbot that allows user
 
 * **Python**
 * **LangChain**
-* **OpenAI (Embeddings + LLM)**
+* **OpenRouter (LLM + Embeddings)**
 * **chromaDB (Vector Database)**
 * **Streamlit (UI)**
 
@@ -50,20 +48,52 @@ This RAG-based system:
 
 ---
 
-## 🎯 Use Cases
+## ⚙️ Setup
 
-* 📚 Chat with PDFs (research papers, reports, docs)
-* 🏢 Internal knowledge assistants
-* 📊 Business document analysis
-* 🧾 Legal/financial document querying
+```bash
+git clone <your-repo-link>
+cd rag-chatbot
+
+python -m venv venv
+source venv/bin/activate   # Windows: venv\Scripts\activate
+
+pip install -r requirements.txt
+```
 
 ---
 
-## ⚡ Future Improvements
+## 🔑 Environment Variables
 
-* 🌐 Add website scraping as a data source
-* 🧠 Add conversational memory
-* 📌 Show source citations in responses
-* ⚡ Use open-source/local LLMs
+Create `.env` file:
+
+```env
+OPENROUTER_API_KEY=your_api_key
+```
+
+---
+
+## ▶️ Run App
+
+```bash
+streamlit run app.py
+```
+
+---
+
+## 🎯 Key Highlights
+
+* Each uploaded PDF is stored with a unique ID
+* Separate vector DB per document (no data mixing)
+* Prompt engineering to reduce hallucination
+* Modular pipeline design
+
+---
+
+## 🚀 Future Improvements
+
+* Chat memory
+* Multi-document support
+* Web scraping integration
+* Reranking for better retrieval
 
 ---
